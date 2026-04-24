@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registro | El Hilo de las Moiras</title>
+<link rel="stylesheet" href="style.css">
+<!-- reCAPTCHA v2 -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body class="auth-page">
+<canvas id="cosmic-bg"></canvas>
+
+<div class="auth-container">
+  <div class="auth-card glass-panel reveal fade-up">
+    <div class="logo" style="margin-bottom: 30px; text-align: center;">EL HILO DE LAS<span>MOIRAS</span></div>
+    <h2 class="section-title" style="text-align: center; font-size: 2rem;">Únete al <em>Círculo</em></h2>
+    <p class="section-sub" style="text-align: center; margin-bottom: 30px;">Crea tu cuenta para acceder a rituales y consultas privadas.</p>
+
+    <form id="register-form">
+      <div class="form-group">
+        <label>Nombre Completo</label>
+        <input type="text" id="reg-name" placeholder="Tu Nombre" required>
+      </div>
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" id="reg-email" placeholder="tu@correo.com" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="reg-password" placeholder="Mínimo 8 caracteres" minlength="8" required>
+      </div>
+      
+      <div class="form-group" style="display:flex; align-items:flex-start; gap:10px;">
+        <input type="checkbox" id="reg-terms" required style="width: auto; margin-top: 2px;">
+        <label for="reg-terms" style="text-transform: none; line-height: 1.4;">
+          Acepto los <a href="terminos.html" style="color:var(--gold);" target="_blank">Términos y Condiciones</a>, incluyendo la política estricta de no devolución por inasistencia.
+        </label>
+      </div>
+
+      <!-- reCAPTCHA Placeholder -->
+      <div class="g-recaptcha" data-sitekey="TU_CLAVE_DE_SITIO_AQUI" style="margin-bottom: 20px;"></div>
+
+      <button type="submit" class="btn btn-cta">Crear Cuenta</button>
+      
+      <p style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--muted);">
+        ¿Ya tienes cuenta? <a href="login.html" style="color: var(--gold); text-decoration: none;">Inicia Sesión</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

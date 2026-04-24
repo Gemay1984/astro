@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Hilo de las Moiras | Todas las Artes Energéticas</title>
+<meta name="description" content="Colectivo de astrólogas y tarotistas. Cartas astrales profesionales, rituales en vivo y sanación energética.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;0,700;1,300&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cosmic-bg"></canvas>
+<div id="cursor-glow"></div>
+
+<!-- NAV -->
+<header id="main-header">
+  <nav class="nav-container">
+    <div class="logo">EL HILO DE LAS<span>MOIRAS</span></div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#calculadora">Calculadora</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#rituales">Rituales</a></li>
+      <li><a href="#membresia">Membresía</a></li>
+      <li><a href="#nosotros">Nosotras</a></li>
+    </ul>
+    <a href="#membresia" class="btn btn-nav">Unirme a las Moiras</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">&#9776;</button>
+  </nav>
+  <div class="mobile-menu" id="mobile-menu">
+    <a href="#inicio">Inicio</a>
+    <a href="#calculadora">Calculadora</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#rituales">Rituales</a>
+    <a href="#membresia">Membresía</a>
+    <a href="#nosotros">Nosotras</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== HERO ===== -->
+<section id="inicio" class="hero">
+  <div class="hero-inner" style="max-width: 700px;">
+    <div class="hero-badge">✦ TODAS LAS ARTES ENERGÉTICAS</div>
+    <h1>Somos un grupo de<br><em>seres sensibles.</em></h1>
+    <p class="hero-sub">Tejemos tu destino con precisión y misticismo. Descubre tu arquitectura cósmica a través de la astrología profesional, tarot y rituales en vivo.</p>
+    <div class="hero-cta">
+      <a href="#calculadora" class="btn btn-primary">&#8594; Calcular mi Carta Gratis</a>
+      <a href="#membresia" class="btn btn-glass">Ver Membresías</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span>+2,400</span><small>Cartas Generadas</small></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>98%</span><small>Satisfacción</small></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span>12</span><small>Países Atendidos</small></div>
+    </div>
+  </div>
+  <!-- The cinematic canvas background will shine through here automatically -->
+</section>
+
+<!-- ===== LEAD MAGNET / CALCULADORA ===== -->
+<section id="calculadora" class="section">
+  <div class="section-label">✦ MOTOR DE CÁLCULO SIDERAL</div>
+  <h2 class="section-title">Calculadora Cósmica <em>Gratuita</em></h2>
+  <p class="section-sub">Ingresa tus datos de nacimiento y recibe un análisis cósmico personalizado. Sin costo. Sin registro.</p>
+
+  <div class="calculator-wrap">
+    <div class="calc-form-panel glass-panel">
+      <div class="panel-status"><span class="pulse-dot"></span> SISTEMA ONLINE — EFEMÉRIDES ACTIVAS</div>
+      <form id="astral-form">
+        <div class="form-group">
+          <label>NOMBRE COMPLETO</label>
+          <input type="text" id="inp-nombre" placeholder="Ej. Valentina Gómez" required>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>FECHA DE NACIMIENTO</label>
+            <input type="date" id="inp-fecha" required>
+          </div>
+          <div class="form-group">
+            <label>HORA EXACTA</label>
+            <input type="time" id="inp-hora" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>CIUDAD DE NACIMIENTO</label>
+          <input type="text" id="inp-ciudad" placeholder="Bogotá, Colombia" required>
+        </div>
+        <div class="form-group">
+          <label>SISTEMA DE CASAS</label>
+          <select id="inp-sistema">
+            <option value="placidus">Placidus (Estándar)</option>
+            <option value="koch">Koch</option>
+            <option value="whole">Signos Enteros</option>
+            <option value="equal">Casas Iguales</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-cta" id="calc-btn">
+          <span id="calc-btn-text">⬡ GENERAR CARTA ASTRAL</span>
+        </button>
+      </form>
+    </div>
+
+    <div class="calc-display-panel">
+      <div id="chart-wrapper" class="chart-placeholder">
+        <div class="orbit-idle"><div class="orbit-idle-ring r1"></div><div class="orbit-idle-ring r2"></div><div class="orbit-idle-ring r3"></div><div class="orbit-idle-core"></div></div>
+        <p>Esperando datos de nacimiento...</p>
+        <small>La carta se renderizará aquí con precisión de grado</small>
+      </div>
+
+      <div id="planet-table" class="hidden">
+        <h4>POSICIONES PLANETARIAS</h4>
+        <table>
+          <thead><tr><th>Planeta</th><th>Signo</th><th>Grado</th><th>Casa</th><th>Mov.</th></tr></thead>
+          <tbody id="planet-tbody"></tbody>
+        </table>
+      </div>
+
+      <div id="insight-box" class="hidden insight-card">
+        <div class="insight-header">✦ INSIGHT CÓSMICO DEL DÍA</div>
+        <p id="insight-text"></p>
+        <a href="#precios" class="btn btn-gold">Ver Análisis Completo (40 págs.)</a>
+      </div>
+
+      <!-- Aspect Grid Matrix -->
+      <div id="aspect-grid-container" class="hidden aspect-grid-wrap">
+        <h4>CUADRÍCULA DE ASPECTOS</h4>
+        <!-- Rendered by JS -->
+      </div>
+
+      <!-- Aspect Legend -->
+      <div id="aspect-legend" class="hidden aspect-legend-wrap">
+        <h4>LEYENDA</h4>
+        <div class="legend-grid">
+          <span style="color:#D4AF37">☌</span><span>Conjunción</span>
+          <span style="color:#3b82f6">✶</span><span>Sextil</span>
+          <span style="color:#ef4444">□</span><span>Cuadratura</span>
+          <span style="color:#3b82f6">△</span><span>Trino</span>
+          <span style="color:#ef4444">☍</span><span>Oposición</span>
+          <span style="color:#a78bfa">⊻</span><span>Semisextil</span>
+          <span style="color:#f97316">∠</span><span>Semicuadratura</span>
+          <span style="color:#6b7280">⚻</span><span>Quincuncio</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SERVICIOS ===== -->
+<section id="servicios" class="section bg-subtle">
+  <div class="section-label">✦ NUESTROS SERVICIOS</div>
+  <h2 class="section-title">Elige tu <em>Frecuencia</em></h2>
+  <p class="section-sub">Dos vías de acceso al conocimiento cósmico, diseñadas para diferentes necesidades y profundidades.</p>
+
+  <div class="services-grid">
+    <div class="service-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 180px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="servicio_carta.png" alt="Carta Astral" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 30px;">
+        <div class="service-tag">DIGITAL · INSTANTÁNEO</div>
+        <h3>Carta Astral PDF Profesional</h3>
+        <p>Un reporte de 40+ páginas generado por IA con interpretación profunda de tus planetas, casas, aspectos y tránsitos actuales. Listo en minutos.</p>
+        <ul class="service-features">
+          <li>✓ Posiciones de 10 planetas + ASC/MC</li>
+          <li>✓ Análisis de 12 casas astrológicas</li>
+          <li>✓ Tabla de aspectos completa</li>
+          <li>✓ Tránsitos del año en curso</li>
+          <li>✓ Gráfico vectorial de alta calidad</li>
+          <li>✓ Entrega inmediata al correo</li>
+        </ul>
+        <a href="#precios" class="btn btn-outline-gold">Ver Precio &#8594;</a>
+      </div>
+    </div>
+
+    <div class="service-card glass-panel premium-card" style="padding:0; overflow:hidden;">
+      <div class="premium-badge">✦ PREMIUM</div>
+      <div class="card-image-wrap" style="height: 180px; width: 100%; border-bottom: 1px solid var(--gold-dim);">
+        <img src="servicio_oraculo.png" alt="Sesión Oráculo" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 30px;">
+        <div class="service-tag">EN VIVO · PERSONALIZADO</div>
+        <h3>Sesión de Oráculo en Vivo</h3>
+        <p>Una sesión sincrónica de 60 minutos vía Google Meet con nuestra experta certificada. Tarot + Astrología + Preguntas directas sin límite.</p>
+        <ul class="service-features">
+          <li>✓ 60 minutos de sesión privada</li>
+          <li>✓ Carta astral natal analizada en vivo</li>
+          <li>✓ Tirada de Tarot personalizada</li>
+          <li>✓ Grabación de la sesión incluida</li>
+          <li>✓ Resumen escrito post-sesión</li>
+          <li>✓ Solo 3 cupos disponibles/semana</li>
+        </ul>
+        <a href="#precios" class="btn btn-gold">Reservar Sesión &#8594;</a>
+      </div>
+    </div>
+
+    <div class="service-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 180px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="servicio_express.png" alt="Consulta Express" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 30px;">
+        <div class="service-tag">FLASH · 30 MIN</div>
+        <h3>Consulta Express</h3>
+        <p>Una sesión enfocada de 30 minutos para resolver una pregunta concreta sobre amor, trabajo, salud o decisiones importantes.</p>
+        <ul class="service-features">
+          <li>✓ 30 minutos de sesión privada</li>
+          <li>✓ Tirada de Tarot de 5 cartas</li>
+          <li>✓ Análisis de tránsito actual</li>
+          <li>✓ Respuesta a 1 pregunta central</li>
+          <li>✓ Disponibilidad en 24 horas</li>
+        </ul>
+        <a href="#precios" class="btn btn-outline-gold">Ver Precio &#8594;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== RITUALES EN VIVO ===== -->
+<section id="rituales" class="section">
+  <div class="section-label">✦ MAGIA EN ACCIÓN</div>
+  <h2 class="section-title">Rituales <em>en Vivo</em></h2>
+  <p class="section-sub">Ceremonias energéticas guiadas en tiempo real. Activa, limpia y transforma con nuestra guía experta.</p>
+
+  <div class="services-grid" style="grid-template-columns: repeat(2, 1fr);">
+    <div class="service-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 200px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="ritual_limpieza.png" alt="Limpieza Energética" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <div class="service-tag">1 HORA · GRUPAL</div>
+        <h3>Limpieza Energética</h3>
+        <p>Libera cargas, bloqueos y energías densas acumuladas. Ideal para cierres de ciclo o sensación de estancamiento.</p>
+        <div class="price-amount" style="margin: 15px 0;"><span class="currency-sym">$</span><span class="price-val" data-cop="45.000" data-usd="12">45.000</span><span class="price-currency"> COP</span></div>
+        <a href="#contacto" class="btn btn-outline-gold" style="width:100%; text-align:center;">Reservar Cupo</a>
+      </div>
+    </div>
+
+    <div class="service-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 200px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="ritual_amor.png" alt="Amor y Atracción" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <div class="service-tag">1 HORA · INDIVIDUAL</div>
+        <h3>Amor y Atracción</h3>
+        <p>Trabajamos el magnetismo personal, la apertura emocional y la sanación para atraer conexiones profundas.</p>
+        <div class="price-amount" style="margin: 15px 0;"><span class="currency-sym">$</span><span class="price-val" data-cop="120.000" data-usd="30">120.000</span><span class="price-currency"> COP</span></div>
+        <a href="#contacto" class="btn btn-outline-gold" style="width:100%; text-align:center;">Reservar Sesión</a>
+      </div>
+    </div>
+
+    <div class="service-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 200px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="ritual_exito.png" alt="Éxito y Prosperidad" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <div class="service-tag">1 HORA · GRUPAL</div>
+        <h3>Éxito y Prosperidad</h3>
+        <p>Activa flujos de abundancia, claridad de propósito y momentum para proyectos o negocios estancados.</p>
+        <div class="price-amount" style="margin: 15px 0;"><span class="currency-sym">$</span><span class="price-val" data-cop="45.000" data-usd="12">45.000</span><span class="price-currency"> COP</span></div>
+        <a href="#contacto" class="btn btn-outline-gold" style="width:100%; text-align:center;">Reservar Cupo</a>
+      </div>
+    </div>
+
+    <div class="service-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 200px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="ritual_sanacion.png" alt="Sanación Interior" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <div class="service-tag">1.5 HORAS · INDIVIDUAL</div>
+        <h3>Sanación Interior</h3>
+        <p>Trabajo profundo y guiado con heridas emocionales y patrones kármicos repetitivos.</p>
+        <div class="price-amount" style="margin: 15px 0;"><span class="currency-sym">$</span><span class="price-val" data-cop="150.000" data-usd="38">150.000</span><span class="price-currency"> COP</span></div>
+        <a href="#contacto" class="btn btn-outline-gold" style="width:100%; text-align:center;">Reservar Sesión</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MEMBRESÍA ===== -->
+<section id="membresia" class="section bg-subtle">
+  <div class="section-label">✦ LA CONEXIÓN CONTINUA</div>
+  <h2 class="section-title">Membresía <em>Las Moiras</em></h2>
+  <p class="section-sub">Tu acompañamiento cósmico mensual. Elige el nivel de profundidad que tu alma necesita.</p>
+
+  <div class="pricing-grid">
+    <div class="price-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 180px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="plan_hilo.png" alt="Plan Hilo" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <h4>Plan Hilo</h4>
+        <div class="price-amount"><span class="currency-sym">$</span><span class="price-val" data-cop="35.000" data-usd="9">35.000</span><span class="price-currency"> COP</span></div>
+        <p>Mensual · Lo Esencial</p>
+        <ul style="text-align: left; margin: 15px 0; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
+          <li style="margin-bottom:8px">✓ Rituales semanales exclusivos</li>
+          <li style="margin-bottom:8px">✓ Chat grupal de miembros</li>
+          <li style="margin-bottom:8px">✓ Noticias y contenido exclusivo</li>
+          <li style="margin-bottom:8px">✓ 10% dcto. en servicios</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-gold" style="width:100%;text-align:center;margin-top:15px;">Unirme al Hilo</a>
+      </div>
+    </div>
+
+    <div class="price-card glass-panel price-featured" style="padding:0; overflow:hidden;">
+      <div class="featured-badge">RECOMENDADO</div>
+      <div class="card-image-wrap" style="height: 180px; width: 100%; border-bottom: 1px solid var(--gold-dim);">
+        <img src="plan_tela.png" alt="Plan Tela" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <h4>Plan Tela</h4>
+        <div class="price-amount"><span class="currency-sym">$</span><span class="price-val" data-cop="89.000" data-usd="22">89.000</span><span class="price-currency"> COP</span></div>
+        <p>Mensual · La Práctica</p>
+        <ul style="text-align: left; margin: 15px 0; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
+          <li style="margin-bottom:8px">✓ Todo del Plan Hilo</li>
+          <li style="margin-bottom:8px">✓ 1 Consulta Express mensual</li>
+          <li style="margin-bottom:8px">✓ Acceso a cursos grabados</li>
+          <li style="margin-bottom:8px">✓ 20% dcto. en servicios</li>
+        </ul>
+        <a href="#contacto" class="btn btn-gold" style="width:100%;text-align:center;margin-top:15px;">Unirme a la Tela</a>
+      </div>
+    </div>
+
+    <div class="price-card glass-panel" style="padding:0; overflow:hidden;">
+      <div class="card-image-wrap" style="height: 180px; width: 100%; border-bottom: 1px solid var(--border);">
+        <img src="plan_destino.png" alt="Plan Destino" style="width:100%; height:100%; object-fit:cover;">
+      </div>
+      <div style="padding: 25px;">
+        <h4>Plan Destino</h4>
+        <div class="price-amount"><span class="currency-sym">$</span><span class="price-val" data-cop="250.000" data-usd="60">250.000</span><span class="price-currency"> COP</span></div>
+        <p>Mensual · Experiencia Total</p>
+        <ul style="text-align: left; margin: 15px 0; font-size: 0.9rem; color: #cbd5e1; list-style: none;">
+          <li style="margin-bottom:8px">✓ Todo del Plan Tela</li>
+          <li style="margin-bottom:8px">✓ 1 Sesión Oráculo mensual</li>
+          <li style="margin-bottom:8px">✓ Rituales 100% personalizados</li>
+          <li style="margin-bottom:8px">✓ Chat 1-a-1 con tu mentora</li>
+        </ul>
+        <a href="#contacto" class="btn btn-outline-gold" style="width:100%;text-align:center;margin-top:15px;">Unirme al Destino</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PRECIOS ===== -->
+<section id="precios" class="section">
+  <div class="section-label">✦ PLANES Y PRECIOS</div>
+  <h2 class="section-title">Inversión en tu <em>Claridad Cósmica</em></h2>
+  <p class="section-sub">Precios transparentes. Sin sorpresas. Aceptamos pagos locales e internacionales.</p>
+
+  <div class="currency-toggle">
+    <button class="curr-btn active" id="btn-cop" onclick="setCurrency('COP')">🇨🇴 COP</button>
+    <button class="curr-btn" id="btn-usd" onclick="setCurrency('USD')">🌍 USD</button>
+  </div>
+
+  <div class="pricing-grid">
+    <div class="price-card glass-panel">
+      <h4>Carta Astral PDF</h4>
+      <div class="price-amount"><span class="currency-sym">$</span><span class="price-val" data-cop="79.000" data-usd="19">79.000</span><span class="price-currency"> COP</span></div>
+      <p>Pago único · Entrega inmediata</p>
+      <ul>
+        <li>✓ Reporte de 40+ páginas</li>
+        <li>✓ Generado por IA especializada</li>
+        <li>✓ Gráfico vectorial HD</li>
+        <li>✓ Tránsitos del año</li>
+      </ul>
+      <div class="payment-methods">
+        <span class="pay-badge">Nequi</span>
+        <span class="pay-badge">Daviplata</span>
+        <span class="pay-badge">PSE</span>
+        <span class="pay-badge">PayPal</span>
+      </div>
+      <a href="#contacto" class="btn btn-outline-gold" style="width:100%;text-align:center;margin-top:20px;">Obtener PDF</a>
+    </div>
+
+    <div class="price-card glass-panel price-featured">
+      <div class="featured-badge">MÁS POPULAR</div>
+      <h4>Sesión Oráculo 60 min</h4>
+      <div class="price-amount"><span class="currency-sym">$</span><span class="price-val" data-cop="350.000" data-usd="85">350.000</span><span class="price-currency"> COP</span></div>
+      <p>Por sesión · Cupos limitados</p>
+      <ul>
+        <li>✓ 60 min en Google Meet</li>
+        <li>✓ Carta Astral + Tarot</li>
+        <li>✓ Grabación incluida</li>
+        <li>✓ Resumen escrito</li>
+        <li>✓ Seguimiento 7 días</li>
+      </ul>
+      <div class="payment-methods">
+        <span class="pay-badge">Nequi</span>
+        <span class="pay-badge">Daviplata</span>
+        <span class="pay-badge">PSE</span>
+        <span class="pay-badge">PayPal</span>
+        <span class="pay-badge">Transferencia</span>
+      </div>
+      <a href="#contacto" class="btn btn-gold" style="width:100%;text-align:center;margin-top:20px;">Reservar Ahora</a>
+    </div>
+
+    <div class="price-card glass-panel">
+      <h4>Consulta Express 30 min</h4>
+      <div class="price-amount"><span class="currency-sym">$</span><span class="price-val" data-cop="180.000" data-usd="45">180.000</span><span class="price-currency"> COP</span></div>
+      <p>Por sesión · Disponible en 24h</p>
+      <ul>
+        <li>✓ 30 min en Google Meet</li>
+        <li>✓ Tarot de 5 cartas</li>
+        <li>✓ 1 pregunta central</li>
+        <li>✓ Análisis de tránsito</li>
+      </ul>
+      <div class="payment-methods">
+        <span class="pay-badge">Nequi</span>
+        <span class="pay-badge">Daviplata</span>
+        <span class="pay-badge">PayPal</span>
+      </div>
+      <a href="#contacto" class="btn btn-outline-gold" style="width:100%;text-align:center;margin-top:20px;">Reservar Consulta</a>
+    </div>
+  </div>
+
+  <div class="trust-bar">
+    <div class="trust-item">🔒 Pago 100% Seguro</div>
+    <div class="trust-item">✦ Confirmación Inmediata</div>
+    <div class="trust-item">💬 Soporte Premium en la App</div>
+    <div class="trust-item">🌍 Atención Internacional</div>
+  </div>
+</section>
+
+<!-- ===== CONSULTAS EN LÍNEA ===== -->
+<section id="consultas" class="section bg-subtle">
+  <div class="section-label">✦ CONSULTAS EN LÍNEA</div>
+  <h2 class="section-title">¿Cómo funciona <em>tu sesión?</em></h2>
+  <p class="section-sub">Un proceso diseñado para que te sientas en control total desde el primer momento.</p>
+
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <h4>Reserva tu cupo</h4>
+      <p>Elige el tipo de sesión, el horario disponible y realiza tu pago de forma segura. Recibirás confirmación inmediata en tu correo y portal web.</p>
+    </div>
+    <div class="step-arrow">&#8594;</div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <h4>Prepara tus preguntas</h4>
+      <p>Te enviaremos un formulario breve para conocer tu intención principal. Esto permite que la sesión sea 100% enfocada desde el primer minuto.</p>
+    </div>
+    <div class="step-arrow">&#8594;</div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <h4>Conexión en Google Meet</h4>
+      <p>A la hora acordada, recibirás el enlace de Google Meet. La sesión es privada, segura y puede realizarse desde cualquier país.</p>
+    </div>
+    <div class="step-arrow">&#8594;</div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <h4>Recibe tu resumen</h4>
+      <p>Después de la sesión, recibirás la grabación y un resumen escrito con los puntos clave, recomendaciones y tus próximos tránsitos importantes.</p>
+    </div>
+  </div>
+
+  <div class="availability-panel glass-panel">
+    <div class="avail-info">
+      <h4>📅 Disponibilidad de Cupos</h4>
+      <p>Las sesiones se realizan de <strong>Lunes a Sábado, 9am – 7pm (Hora Colombia / UTC-5)</strong>. Atendemos clientes de cualquier zona horaria con previa coordinación.</p>
+      <p style="margin-top:10px;">⚠️ <em>Máximo 3 sesiones premium por semana para garantizar calidad total.</em></p>
+    </div>
+    <a href="#precios" class="btn btn-gold">Reservar Sesión</a>
+  </div>
+</section>
+
+<!-- ===== QUIÉNES SOMOS ===== -->
+<section id="nosotros" class="section">
+  <div class="section-label">✦ QUIÉNES SOMOS</div>
+  <h2 class="section-title">El tejido <em>de las Moiras.</em></h2>
+
+  <div class="about-grid">
+    <div class="about-image-wrap">
+      <div class="about-image-frame" style="padding:0; overflow:hidden;">
+        <img src="las_moiras_group.png" alt="Las Moiras - Astrología y Tarot" style="width:100%; height:100%; object-fit:cover; display:block;">
+      </div>
+      <div class="about-badge-wrap">
+        <div class="about-badge">✦ 12 años de experiencia combinada</div>
+        <div class="about-badge">✦ Certificadas ISAR</div>
+        <div class="about-badge">✦ Tarot Rider-Waite Avanzado</div>
+      </div>
+    </div>
+
+    <div class="about-text">
+      <h3>El Hilo de las Moiras<br><small>Colectivo de Astrólogas & Tarotistas</small></h3>
+      <p>Somos un grupo de seres sensibles, expertas en todas las artes energéticas. Nuestro camino comenzó en los libros de astronomía y se transformó en una misión: hacer que el lenguaje del cosmos sea accesible, preciso y transformador.</p>
+      <p style="margin-top:15px;">Combinamos el rigor técnico de la astrología clásica con herramientas de inteligencia artificial para ofrecerte análisis que ninguna otra plataforma hispanohablante puede igualar. Cada carta y ritual que generamos tiene detrás años de estudio y miles de horas de práctica real.</p>
+      <p style="margin-top:15px;">No creemos en la astrología como entretenimiento. Creemos en ella como <em>tecnología del autoconocimiento.</em></p>
+      <div class="about-socials">
+        <a href="#" class="social-link">Instagram</a>
+        <a href="#" class="social-link">TikTok</a>
+        <a href="#" class="social-link">YouTube</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="credentials-row">
+    <div class="credential-card glass-panel">
+      <div class="cred-num">2,400+</div>
+      <div class="cred-label">Cartas Interpretadas</div>
+    </div>
+    <div class="credential-card glass-panel">
+      <div class="cred-num">12</div>
+      <div class="cred-label">Años de Práctica</div>
+    </div>
+    <div class="credential-card glass-panel">
+      <div class="cred-num">98%</div>
+      <div class="cred-label">Tasa de Satisfacción</div>
+    </div>
+    <div class="credential-card glass-panel">
+      <div class="cred-num">12</div>
+      <div class="cred-label">Países Atendidos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TESTIMONIOS ===== -->
+<section id="testimonios" class="section bg-subtle">
+  <div class="section-label">✦ TESTIMONIOS</div>
+  <h2 class="section-title">Lo que dice <em>el universo de ellas.</em></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card glass-panel">
+      <div class="stars">★★★★★</div>
+      <p>"La carta astral PDF fue increíblemente detallada. Reconocí patrones de mi vida que nunca había podido articular. Vale cada peso."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MC</div>
+        <div><strong>María C.</strong><small>Bogotá, Colombia</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-panel">
+      <div class="stars">★★★★★</div>
+      <p>"Tuve la sesión de 60 minutos con una de las Moiras y fue una de las experiencias más transformadoras de mi vida. Claridad total."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AR</div>
+        <div><strong>Andrés R.</strong><small>Ciudad de México, México</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-panel">
+      <div class="stars">★★★★★</div>
+      <p>"Soy escéptica por naturaleza, pero la precisión con la que describieron mi carta natal me dejó sin palabras. Ahora soy cliente habitual."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">SL</div>
+        <div><strong>Sofía L.</strong><small>Miami, USA</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-panel">
+      <div class="stars">★★★★★</div>
+      <p>"El análisis de tránsitos me ayudó a tomar una decisión de negocios crucial. Coincidió exactamente con los eventos que describió para ese período."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JP</div>
+        <div><strong>Jorge P.</strong><small>Medellín, Colombia</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-panel">
+      <div class="stars">★★★★★</div>
+      <p>"Lo que más me impresionó fue la puntualidad y profesionalismo. La sesión comenzó exacta, el ambiente fue cálido y el análisis fue profundísimo."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">VR</div>
+        <div><strong>Valentina R.</strong><small>Buenos Aires, Argentina</small></div>
+      </div>
+    </div>
+    <div class="testimonial-card glass-panel">
+      <div class="stars">★★★★★</div>
+      <p>"Me uní a la membresía Tela y los rituales semanales han sido un ancla en mi vida. Totalmente recomendado el trabajo del grupo."</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">KM</div>
+        <div><strong>Karla M.</strong><small>Santiago, Chile</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTO / CTA FINAL ===== -->
+<section id="contacto" class="section cta-section">
+  <div class="cta-content">
+    <div class="section-label">✦ EMPIEZA HOY</div>
+    <h2 class="section-title">¿Listo para descifrar<br><em>tu código cósmico?</em></h2>
+    <p class="section-sub">Cada día que pasa sin conocer tu mapa astral es un día navegando sin brújula. El cosmos ya tiene escritas tus coordenadas.</p>
+    <div class="cta-final-btns">
+      <a href="#calculadora" class="btn btn-primary">Calcular Gratis Ahora</a>
+      <a href="#membresia" class="btn btn-glass">Ver Membresías</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo" style="font-size:1.5rem;">EL HILO DE LAS<span>MOIRAS</span></div>
+      <p>La convergencia entre el cosmos y la tecnología. Astrología profesional para el mundo hispano.</p>
+    </div>
+    <div class="footer-links">
+      <h5>Servicios</h5>
+      <a href="#servicios">Carta Astral PDF</a>
+      <a href="#servicios">Sesión Oráculo</a>
+      <a href="#rituales">Rituales en Vivo</a>
+      <a href="#membresia">Membresías</a>
+    </div>
+    <div class="footer-links">
+      <h5>Plataforma</h5>
+      <a href="#calculadora">Calculadora Gratis</a>
+      <a href="#nosotros">Quiénes Somos</a>
+      <a href="#testimonios">Testimonios</a>
+    </div>
+    <div class="footer-links">
+      <h5>Contacto</h5>
+      <a href="#" onclick="document.getElementById('bot-toggle').click(); return false;">Chat con el Oráculo</a>
+      <a href="mailto:hola@elhilodelasmoiras.com">Email</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2026 El Hilo de las Moiras. Todos los derechos reservados.</p>
+    <p>Política de Privacidad · Términos de Servicio</p>
+  </div>
+</footer>
+
+<!-- ===== CHATBOT ORÁCULO ===== -->
+<div class="chatbot-toggle" id="bot-toggle">✧</div>
+<div class="chatbot-window" id="bot-window">
+  <div class="chat-header">
+    <h4>El Oráculo <div class="status"></div></h4>
+    <button id="bot-close" style="background:none;border:none;color:#ffffff;cursor:pointer;font-size:2rem;line-height:1;padding:0 5px;">&times;</button>
+  </div>
+  <div class="chat-body" id="chat-body">
+    <div class="msg bot">Saludos. Soy el Oráculo de las Moiras. ¿En qué puedo guiarte hoy?</div>
+  </div>
+  <div class="chat-input-area">
+    <input type="text" id="chat-input" placeholder="Pregunta al oráculo...">
+    <button class="chat-send" id="chat-send">&#8594;</button>
+  </div>
+</div>
+
+<!-- ===== MODAL DE RESERVAS ===== -->
+<div id="booking-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(10px);">
+  <div class="glass-panel" style="width:100%; max-width:500px; position:relative; max-height:90vh; overflow-y:auto;">
+    <button id="close-booking" style="position:absolute; top:20px; right:20px; background:none; border:none; color:var(--muted); cursor:pointer; font-size:1.5rem;">&times;</button>
+    <h3 style="font-family:var(--serif); color:var(--gold); font-size:1.8rem; margin-bottom:10px;" id="booking-title">Reservar Sesión</h3>
+    
+    <div class="form-group" style="margin-bottom:15px;">
+      <label>Correo Electrónico</label>
+      <input type="email" id="booking-email" placeholder="tu@correo.com" required style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); color:white; border-radius:4px;">
+    </div>
+
+    <div class="form-group" style="margin-bottom:15px; display:grid; grid-template-columns: 80px 1fr; gap:10px;">
+      <div>
+        <label>Prefijo</label>
+        <input type="text" id="booking-prefix" placeholder="+57" required style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); color:white; border-radius:4px;">
+      </div>
+      <div>
+        <label>Teléfono (Móvil)</label>
+        <input type="tel" id="booking-phone" placeholder="300 000 0000" required style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); color:white; border-radius:4px;">
+      </div>
+    </div>
+
+    <div class="form-group" style="margin-bottom:20px;">
+      <label>Fecha y Hora (Sincronizado con Google Calendar)</label>
+      <input type="datetime-local" id="booking-date" required style="width:100%; padding:12px; background:rgba(255,255,255,0.05); border:1px solid var(--border); color:white; border-radius:4px;">
+      <small style="color:var(--violet); font-size:0.75rem; display:block; margin-top:8px;">✦ Se garantiza total discreción y confidencialidad.</small>
+    </div>
+
+    <div class="form-group" style="margin-bottom:20px;">
+      <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+        <input type="checkbox" id="booking-private" style="width:auto; margin-top:2px;">
+        <span style="font-size:0.85rem; color:#cbd5e1; text-transform:none; letter-spacing:0; line-height:1.4;">
+          Deseo el envío del ritual o sesión en privado.
+        </span>
+      </label>
+      <small style="color:var(--muted); font-size:0.7rem; display:block; margin-top:5px; margin-left:25px;">
+        * Una vez terminada la sesión, se te enviará la grabación en video, pero <strong>será borrada de nuestro sistema en 24 horas</strong> por tu seguridad y privacidad.
+      </small>
+    </div>
+
+    <!-- CREDIT CARD FORM -->
+    <div style="background: rgba(255,255,255,0.02); border: 1px solid var(--border); padding: 20px; border-radius: 8px; margin-bottom:20px;">
+      <h4 style="color:var(--text); margin-bottom: 15px; font-size: 0.9rem; display: flex; align-items: center; justify-content: space-between;">
+        Pago Seguro
+        <span style="display:flex; gap:5px;">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Visa.svg" width="30" alt="Visa">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" width="30" alt="MasterCard">
+        </span>
+      </h4>
+      <div class="form-group">
+        <label>Número de Tarjeta</label>
+        <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" style="letter-spacing: 2px;">
+      </div>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+        <div class="form-group">
+          <label>Vencimiento</label>
+          <input type="text" placeholder="MM/YY" maxlength="5">
+        </div>
+        <div class="form-group">
+          <label>CVC / CVV</label>
+          <input type="password" placeholder="123" maxlength="4">
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:0;">
+        <label>Nombre en la Tarjeta</label>
+        <input type="text" placeholder="Como aparece en la tarjeta">
+      </div>
+    </div>
+
+    <div class="form-group" style="background: rgba(239, 68, 68, 0.1); padding: 15px; border-left: 3px solid #ef4444; margin-bottom:20px;">
+      <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer;">
+        <input type="checkbox" id="booking-terms" required style="width:auto; margin-top:2px;">
+        <span style="font-size:0.8rem; color:#cbd5e1; text-transform:none; letter-spacing:0; line-height:1.5;">He leído y acepto los <a href="terminos.html" style="color:var(--gold);" target="_blank">Términos y Condiciones</a>. Entiendo que <strong>NO hay devoluciones</strong> en caso de inasistencia (Política No-Show).</span>
+      </label>
+    </div>
+
+    <button id="pay-btn" class="btn btn-cta">Pagar con Tarjeta Segura</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acceder | El Hilo de las Moiras</title>
+<link rel="stylesheet" href="style.css">
+<!-- reCAPTCHA v2 (Placeholder for real site key) -->
+<script src="https://www.google.com/recaptcha/api.js" async defer></script>
+</head>
+<body class="auth-page">
+<canvas id="cosmic-bg"></canvas>
+
+<div class="auth-container">
+  <div class="auth-card glass-panel reveal fade-up">
+    <div class="logo" style="margin-bottom: 30px; text-align: center;">EL HILO DE LAS<span>MOIRAS</span></div>
+    <h2 class="section-title" style="text-align: center; font-size: 2rem;">Acceso al <em>Oráculo</em></h2>
+    <p class="section-sub" style="text-align: center; margin-bottom: 30px;">Ingresa a tu portal de membresía.</p>
+
+    <form id="login-form">
+      <div class="form-group">
+        <label>Correo Electrónico</label>
+        <input type="email" id="login-email" placeholder="tu@correo.com" required>
+      </div>
+      <div class="form-group">
+        <label>Contraseña</label>
+        <input type="password" id="login-password" placeholder="••••••••" required>
+      </div>
+      
+      <!-- reCAPTCHA Placeholder -->
+      <div class="g-recaptcha" data-sitekey="TU_CLAVE_DE_SITIO_AQUI" style="margin-bottom: 20px;"></div>
+
+      <button type="submit" class="btn btn-cta">Ingresar</button>
+      
+      <p style="text-align: center; margin-top: 20px; font-size: 0.85rem; color: var(--muted);">
+        ¿No eres miembro aún? <a href="registro.html" style="color: var(--gold); text-decoration: none;">Únete al Círculo</a>
+      </p>
+      <p style="text-align: center; margin-top: 10px; font-size: 0.85rem; color: var(--muted);">
+        <a href="index.html" style="color: var(--violet); text-decoration: none;">Volver al Inicio</a>
+      </p>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
